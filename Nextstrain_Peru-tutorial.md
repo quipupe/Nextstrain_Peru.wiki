@@ -1,3 +1,10 @@
+# Tutorial
+Mayo 19 - 1226 secuencias en GISAID
+
+### Descargar secuencias de GISAID
+Las secuencias se encuentran aqui:
+https://github.com/quipupe/Nextstrain_Peru/blob/main/gisaid_auspice_input_hcov-19_2021_05_19_14.tar
+
 Welcome to the Nextstrain_Peru wiki!
 Spike_L452Q,Spike_F490S,Spike_T859N
 
