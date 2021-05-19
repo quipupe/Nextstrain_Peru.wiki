@@ -7,7 +7,8 @@ https://github.com/quipupe/Nextstrain_Peru/blob/main/gisaid_auspice_input_hcov-1
 
 ![image](https://user-images.githubusercontent.com/65085733/118836979-ff687c00-b889-11eb-955b-dbc87d95fd22.png)
 
-Se descargan desde GISAID utilizando la opción `Augur format`. El archivo es un `tar` que se descomprime de la siguiente manera `tar -xvf nombre_del_archivo`
+Se descargan desde GISAID utilizando la opción `Augur format`. El archivo es un `tar` que se descomprime de la siguiente manera `tar -xvf nombre_del_archivo` y luego se utiliza `unxz *` para descomprimir los archivos generados. Finalmente el archivo de metadata se debe llamar `metadata.tsv` y el archivo de secuencias `sequences.fasta`
+![image](https://user-images.githubusercontent.com/65085733/118837222-39d21900-b88a-11eb-9cef-05dbddb6171f.png)
 
 Welcome to the Nextstrain_Peru wiki!
 Spike_L452Q,Spike_F490S,Spike_T859N
