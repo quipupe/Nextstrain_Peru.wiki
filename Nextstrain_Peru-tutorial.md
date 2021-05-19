@@ -220,6 +220,10 @@ sh nextstrain.sh
 conda deactivate
 conda activate auspice
 auspice view --datasetDir auspice/
+
+#En un buscador web tipear
+http://localhost:4000/
+#y se observarán los resultados
 ```
 ![image](https://user-images.githubusercontent.com/65085733/118876079-71ed5200-b8b2-11eb-9389-c7b0e1ea0f83.png)
 
@@ -263,7 +267,7 @@ En mi caso, mi cuenta es `quipupe` por lo que para observar los archivos online 
 
 Ver que los archivos `json` generados tienen el mismo nombre que la página donde se verán los resultados.
 
-
+### FIN
 
 
 
