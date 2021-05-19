@@ -255,7 +255,13 @@ augur translate --tree results/tree.nwk --ancestral-sequences results/nt_muts.js
 augur export v2 --tree results/tree.nwk --metadata data/metadata.tsv --node-data results/branch_lengths.json results/traits.json results/nt_muts.json results/aa_muts.json --colors config/colors.tsv --lat-longs config/lat_longs.tsv --auspice-config config/auspice_config.json --output auspice/Nextstrain_Peru.json --include-root-sequence;
 ```
 
+Para compartir los resultados en Nextstrain, crearse una cuenta Github.
+Dentro de esta, crear el branch `master` y dentro de este una carpeta `auspice` donde irán dos archivos, `Nextstrain_Peru.json` y `Nextstrain_Peru_tip-frequencies.json`
+https://github.com/quipupe/Nextstrain_Peru/tree/master/auspice
 
+En mi caso, mi cuenta es `quipupe` por lo que para observar los archivos online debo entrar a https://nextstrain.org/community/quipupe/Nextstrain_Peru
+
+Ver que los archivos `json` generados tienen el mismo nombre que la página donde se verán los resultados.
 
 
 
@@ -266,7 +272,7 @@ augur export v2 --tree results/tree.nwk --metadata data/metadata.tsv --node-data
 
 
 ```
-#Output file from nexttrain.sh
+#Output file from nextstrain.sh
 1228
 
 using mafft to align via:
