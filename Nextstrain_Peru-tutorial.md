@@ -14,14 +14,54 @@ Se descargan desde GISAID utilizando la opción `Augur format`. El archivo es un
 ### Modificando los metadatos
 La tabla debe ser modificada para que esté lista para ser utilizada por `Augur`.
 
-Primero, revisar la secciòn `division` para conocer si hay typos en la escritura de las regiones dentro del país
+Primero, revisar la secciòn `division` para conocer si hay typos en la escritura de las regiones dentro del país.
+
 ![image](https://user-images.githubusercontent.com/65085733/118840208-cb428a80-b88c-11eb-8e4a-b3929ed7d1f2.png)
 
 En Perú, no hay muchos problemas, pero sí en el caso de Chile y Argentina.
 Donde sí se pueden ver estos problemas de entrada de datos en por ejemplo en `submitting_lab`
+
 ![image](https://user-images.githubusercontent.com/65085733/118840560-207e9c00-b88d-11eb-990b-f36f5c623339.png)
 
+Prefiero no tener tildes en los nombres así que escribí el siguiente código en R
+```
+#Elegir la carpeta a utilizar
+setwd('/home/lgm-upch/Desktop/coronavirus/Mayo12/Peru/tutorial/')
 
+#Cargar las bibliotecas necesarias, instalarlas primero.
+library(dplyr)
+library(tidyverse)
+
+#Leer el archivo de metadatos
+input<- read.table("metadata.tsv", header = T, sep = "\t", stringsAsFactors = FALSE)
+attach(input)
+
+#Cambiar los nombres, esto puede servir para cambiar cualquier tipo de dato
+output <- input
+output$submitting_lab[output$submitting_lab== "Laboratorio de Referencia Nacional de Biotecnología y Biología Molecular. Instituto Nacional de Salud Perú"] <- "Laboratorio de Referencia Nacional de Biotecnologia y Biología Molecular. Instituto Nacional de Salud del Peru"
+output$submitting_lab[output$submitting_lab== "Laboratorio de Referencia Nacional de Enteropatógenos. Instituto Nacional de Salud del Perú"] <- "Laboratorio de Referencia Nacional de Enteropatogenos. Instituto Nacional de Salud del Peru"
+output$submitting_lab[output$submitting_lab== "Laboratorio de Referencia Nacional de Biotecnología y Biología Molecular. Instituto Nacional de Salud Peru"] <- "Laboratorio de Referencia Nacional de Biotecnologia y Biología Molecular. Instituto Nacional de Salud del Peru"
+output$submitting_lab[output$submitting_lab== "Laboratorio de Genómica Microbiana, Universidad Peruana Cayetano Heredia"] <- "Laboratorio de Genomica Microbiana, Universidad Peruana Cayetano Heredia"
+output$submitting_lab[output$submitting_lab== "Laboratorio de Referencia Nacional de Biotecnologia y Biologia Molecular.Instituto Nacional de Salud.Peru"] <- "Laboratorio de Referencia Nacional de Biotecnologia y Biología Molecular. Instituto Nacional de Salud del Peru"
+output$submitting_lab[output$submitting_lab== "Laboratorio de Referencia Nacional de Biotecnología y Biología Molecular. Instituto Nacional de Salud."] <- "Laboratorio de Referencia Nacional de Biotecnologia y Biología Molecular. Instituto Nacional de Salud del Peru"
+output$submitting_lab[output$submitting_lab== "Laboratorio de Referencia Nacional de Biotecnología y Biología Molecular. Instituto Nacional de Salud.Perú"] <- "Laboratorio de Referencia Nacional de Biotecnologia y Biología Molecular. Instituto Nacional de Salud del Peru"
+output$submitting_lab[output$submitting_lab== "Laboratorio de Referencia Nacional de Biotecnologia y Biologia Molecular. Instituto Nacional de Salud Peru"] <- "Laboratorio de Referencia Nacional de Biotecnologia y Biología Molecular. Instituto Nacional de Salud del Peru"
+output$submitting_lab[output$submitting_lab== "Laboratorio de Referencia Nacional de Biotecnología y Biología Molecular. Instituto Nacional de Salud Perú."] <- "Laboratorio de Referencia Nacional de Biotecnologia y Biología Molecular. Instituto Nacional de Salud del Peru"
+output$submitting_lab[output$submitting_lab== "Laboratorio de Referencia Nacional de Biotecnologia y Biologia Molecular.Instituto Nacional de Salud.Perú"] <- "Laboratorio de Referencia Nacional de Biotecnologia y Biología Molecular. Instituto Nacional de Salud del Peru"
+output$submitting_lab[output$submitting_lab== "Laboratorio de Infecciones Respiratorias Agudas"] <- "Laboratorio de Infecciones Respiratorias Agudas. Centro Nacional de Salud Publica. Instituto Nacional de Salud del Peru"
+output$submitting_lab[output$submitting_lab== "Laboratorio de Infecciones Respiratorias Agudas. Centro Nacional de Salud Publica,Instituto Nacional de Salud"] <- "LLaboratorio de Infecciones Respiratorias Agudas. Centro Nacional de Salud Publica. Instituto Nacional de Salud del Peru"
+output$submitting_lab[output$submitting_lab== "Laboratorio de Referencia Nacional de Biotecnología y Biología Molecular. Centro Nacional de Salud Publica. Instituto Nacional de Salud Peru."] <- "Laboratorio de Referencia Nacional de Biotecnologia y Biología Molecular. Instituto Nacional de Salud del Peru"
+output$submitting_lab[output$submitting_lab== "LLaboratorio de Infecciones Respiratorias Agudas. Centro Nacional de Salud Publica. Instituto Nacional de Salud del Peru"] <- "Laboratorio de Infecciones Respiratorias Agudas. Centro Nacional de Salud Publica. Instituto Nacional de Salud del Peru"
+
+#Cambiar los valores a factores
+output$submitting_lab<-factor(output$submitting_lab)
+
+#Obtener una tabla resumen con las frecuencias por cada laboratorio
+summary(output$submitting_lab)
+
+#Guardar los metadatos en un nuevo archivo. Este archivo debe ser renombrado nuevamente como metadata.tsv
+
+```
 
 
 Welcome to the Nextstrain_Peru wiki!
