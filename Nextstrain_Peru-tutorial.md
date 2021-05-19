@@ -6,9 +6,24 @@ Las secuencias se encuentran aqui:
 https://github.com/quipupe/Nextstrain_Peru/blob/main/gisaid_auspice_input_hcov-19_2021_05_19_14.tar
 
 ![image](https://user-images.githubusercontent.com/65085733/118836979-ff687c00-b889-11eb-955b-dbc87d95fd22.png)
-Se descargan desde GISAID utilizando la opción `Augur format`. El archivo es un `tar` que se descomprime de la siguiente manera `tar -xvf nombre_del_archivo` y luego se utiliza `unxz *` para descomprimir los archivos generados. Finalmente el archivo de metadata se debe llamar `metadata.tsv` y el archivo de secuencias `sequences.fasta`
+
+Se descargan desde GISAID utilizando la opción `Augur format`. El archivo es un `tar` que se descomprime de la siguiente manera `tar -xvf nombre_del_archivo` y luego se utiliza `unxz *.xz` para descomprimir los archivos generados. Finalmente el archivo de metadata se debe llamar `metadata.tsv` y el archivo de secuencias `sequences.fasta`
 
 ![image](https://user-images.githubusercontent.com/65085733/118837222-39d21900-b88a-11eb-9cef-05dbddb6171f.png)
+
+### Modificando los metadatos
+La tabla debe ser modificada para que esté lista para ser utilizada por `Augur`.
+
+Primero, revisar la secciòn `division` para conocer si hay typos en la escritura de las regiones dentro del país
+![image](https://user-images.githubusercontent.com/65085733/118840208-cb428a80-b88c-11eb-8e4a-b3929ed7d1f2.png)
+
+En Perú, no hay muchos problemas, pero sí en el caso de Chile y Argentina.
+Donde sí se pueden ver estos problemas de entrada de datos en por ejemplo en `submitting_lab`
+![image](https://user-images.githubusercontent.com/65085733/118840560-207e9c00-b88d-11eb-990b-f36f5c623339.png)
+
+
+
+
 Welcome to the Nextstrain_Peru wiki!
 Spike_L452Q,Spike_F490S,Spike_T859N
 
