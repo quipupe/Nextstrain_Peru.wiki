@@ -59,11 +59,33 @@ output$submitting_lab<-factor(output$submitting_lab)
 #Obtener una tabla resumen con las frecuencias por cada laboratorio
 summary(output$submitting_lab)
 
-#Guardar los metadatos en un nuevo archivo. Este archivo debe ser renombrado nuevamente como metadata.tsv
-
+#Guardar los metadatos en un nuevo archivo.
+write.table(output, file = './metadata2.tsv', quote = F, row.names = F, sep = "\t")
 ```
 
+Al nuevo archivo de metadatos se le debe agregar al final estas dos líneas que corresponden a dos muestras de China que se utilizarán como outgroup
+```
+hCoV-19/Wuhan/IPBCAMS-WH-01/2019	betacoronavirus	EPI_ISL_402123	?	2019-12-24	Asia	China	Hubei	Wuhan	Asia	China	Hubei	genome	29899	Human	65	Male	?	B	L	Institute of Pathogen Biology, Chinese Academy of Medical Sciences & Peking Union Medical College	Institute of Pathogen Biology, Chinese Academy of Medical Sciences & Peking Union Medical College	Lili Ren, Jianwei Wang, Qi Jin, Zichun Xiang, Zhiqiang Wu, Chao Wu, Yiwei Liu	https://www.gisaid.org/	?	?	2020-01-11	?
+hCoV-19/Wuhan/WH01/2019	betacoronavirus	EPI_ISL_406798	?	2019-12-26	Asia	China	Hubei	Wuhan	Asia	China	Hubei	genome	29866	Human	44	Male	?	B	L	General Hospital of Central Theater Command of People's Liberation Army of China	BGI & Institute of Microbiology, Chinese Academy of Sciences & Shandong First Medical University & Shandong Academy of Medical Sciences & General Hospital of Central Theater Command of People's Liberation Army of China	Weijun Chen, Yuhai Bi, Weifeng Shi and Zhenhong Hu	https://www.gisaid.org/	?	?	2020-01-30	?
+```
 
+Estos dos genomas se encuentran en el archivo china.fasta
+https://github.com/quipupe/Nextstrain_Peru/blob/main/china.fasta
+
+Para incluir las secuencias en el archivo de secuencias final se utiliza `cat sequences.fasta china.fasta > sequences2.fasta`.
+
+### Crear carpetas y adicionar archivos importantes
+```
+mkdir auspice
+mkdir config
+mkdir data
+mkdir results
+``` 
+Los archivos `metadata2.tsv` y `sequences2.fasta` van a la carpeta `data` donde se renombran como `metadata.fasta` y `sequences.fasta`
+
+La carpeta `config` debe tener los archivos `coronavirus.gb ` que es el genoma de referencia, `lat_longs.tsv` con la información de las latitudes y longitudes decimales de cada `division` o país dependiendo de la escala del análisis y `colors.tsv` en el cual se puede afinar los colores identificándolos con un código hexagesimal (HEX). Sin embargo, yo lo dejo vacío para que el programa elija los colores automáticamente.
+
+ 
 Welcome to the Nextstrain_Peru wiki!
 Spike_L452Q,Spike_F490S,Spike_T859N
 
